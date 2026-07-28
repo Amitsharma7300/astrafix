@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { FormEvent } from "react";
 import { useState } from "react";
+import { servicePages } from "./service-data";
+import { siteConfig, whatsappUrl } from "./site-config";
 
 type Language = "en" | "hi";
 
@@ -17,59 +20,62 @@ const brands = [
   "Panasonic",
 ];
 
-const marqueeLogos = [
-  "BestCare",
-  "REPARIE",
-  "SUPERFIX",
-  "buildOn",
-  "CoolMate",
-  "HomeShield",
+const locationSignals = [
+  "Burari · Delhi 110084",
+  "Sant Nagar · New Delhi",
+  "Doorstep appliance service",
+  "Call to confirm your Delhi PIN code",
 ];
 
 const copy = {
   en: {
-    topLine: "Premium doorstep appliance repair for homes, shops, and offices",
+    topLine: "Doorstep appliance repair from Burari for homes, shops, and offices across Delhi",
     open: "Open 8 AM to 9 PM",
-    sameDay: "Same-day slots",
+    sameDay: "Slots subject to availability",
     nav: {
       home: "Home",
       services: "Services",
       process: "Process",
       about: "About",
-      reviews: "Reviews",
+      reviews: "Why us",
       brands: "Brands",
       contact: "Contact",
     },
     whatsapp: "WhatsApp",
     callNow: "Call now",
     hero: {
-      eyebrow: "White-glove appliance care",
-      title: "Premium AC, fridge, geyser, washer and microwave repair.",
-      body: "AstraFix Home Services brings expert diagnosis, clean workmanship, and fast booking for the appliances your home depends on every day.",
-      primary: "Book a technician",
+      eyebrow: "Delhi doorstep appliance care",
+      title: "AC & home appliance repair in Delhi.",
+      body: "Based in Burari, Utkarsh Services helps Delhi homes and businesses book diagnosis and repair for ACs, fridges, geysers, washing machines, and microwaves.",
+      primary: "Book on WhatsApp",
       secondary: "View services",
     },
     heroPanel: {
-      label: "Priority Care Desk",
+      label: "Delhi Repair Desk",
       title: "Fast visit. Clear estimate. Neat repair.",
-      items: ["Verified technician visit", "Multi-brand repair support", "Service status updates"],
+      items: [
+        "Fault diagnosis at your doorstep",
+        "Estimate explained before repair",
+        "Final appliance performance check",
+      ],
     },
     heroStats: [
-      { value: "12K+", label: "Appliances serviced" },
-      { value: "4.9", label: "Average customer rating" },
-      { value: "60 min", label: "Fast callback window" },
+      { value: "5", label: "Appliance service categories" },
+      { value: "7 days", label: "Open 8 AM to 9 PM" },
+      { value: "Delhi", label: "Doorstep booking coverage" },
     ],
     highlights: [
-      "Same-day visit slots",
-      "Transparent service estimate",
-      "Trained appliance technicians",
-      "Repair assurance on completed work",
+      "Based in Burari, New Delhi",
+      "Multi-brand fault diagnosis",
+      "Estimate shared before work",
+      "Call or WhatsApp to confirm a slot",
     ],
     servicesHeading: {
       eyebrow: "Services",
-      title: "One premium repair team for every essential appliance.",
-      body: "Clear diagnosis, careful handling, and neat finishing for homes, rental flats, shops, offices, and small businesses.",
+      title: "Delhi repair support for every essential appliance.",
+      body: "Book clear diagnosis and careful repair support for homes, rental flats, shops, offices, and small businesses across Delhi.",
       book: "Book",
+      details: "View details",
     },
     services: [
       {
@@ -132,42 +138,51 @@ const copy = {
       ],
     },
     about: {
-      eyebrow: "About AstraFix",
+      eyebrow: "About Utkarsh Services",
       title: "Built for homes that want repair work done properly.",
-      body: "AstraFix is a sample premium appliance repair brand focused on punctual visits, honest inspection, careful workmanship, and respectful service inside every home.",
-      points: ["Clean uniforms", "Job-card reporting", "Parts guidance", "Post-service checks"],
+      body: "Utkarsh Services is a premium appliance repair brand focused on punctual visits, honest inspection, careful workmanship, and respectful service inside every home.",
+      points: ["Clear diagnosis", "Estimate before work", "Parts guidance", "Post-service checks"],
     },
     banner: {
-      eyebrow: "Priority booking",
-      title: "Emergency cooling, heating, and washing issues handled fast.",
-      cta: "Request urgent visit",
+      eyebrow: "Book a Delhi visit",
+      title: "Tell us the appliance, problem, and your Delhi locality.",
+      cta: "Check visit availability",
     },
     reviews: {
-      eyebrow: "Reviews",
-      title: "Trust-building content before the first call.",
-      body: "These testimonial cards are written as placeholders. Replace them with real customer feedback when the shop starts collecting reviews.",
+      eyebrow: "Why Utkarsh Services",
+      title: "A clear repair process from booking to final check.",
+      body: "Every request starts with the appliance details and your Delhi locality, so the visit can be confirmed before anyone travels.",
       items: [
         {
-          name: "Riya Sharma",
-          text: "The AC service felt professional from the first call. Clean work, clear pricing, and the cooling improved the same evening.",
-          tag: "AC repair",
+          name: "Clear communication",
+          text: "Share the model and symptoms first. The fault and proposed work are explained before the repair begins.",
+          tag: "Before repair",
         },
         {
-          name: "Aman Verma",
-          text: "My fridge stopped cooling before a family event. AstraFix checked it quickly and explained every step before repairing it.",
-          tag: "Fridge repair",
+          name: "Careful diagnosis",
+          text: "The appliance is checked for the actual cause instead of jumping directly to a parts replacement.",
+          tag: "During inspection",
         },
         {
-          name: "Neha Kapoor",
-          text: "The washing machine was making heavy noise. The technician fixed the drum issue and left the area spotless.",
-          tag: "Washer repair",
+          name: "Final performance check",
+          text: "Cooling, heating, drainage, leaks, noise, or power are checked as relevant before the visit is closed.",
+          tag: "After service",
         },
       ],
     },
     brands: {
       eyebrow: "Brands",
       title: "Service support for leading appliance brands.",
-      body: "Use this area for the brands your shop supports. These are placeholders for now and can be changed anytime.",
+      body: "Multi-brand diagnosis is available for common appliance models. Share the brand and model number to confirm service and parts availability. Utkarsh Services is an independent repair provider.",
+    },
+    serviceArea: {
+      eyebrow: "Delhi service area",
+      title: "Appliance repair from Burari across Delhi.",
+      body: "Utkarsh Services is based in Sant Nagar, Burari. Doorstep bookings are accepted across Delhi subject to locality and slot availability. Send your PIN code on WhatsApp for a quick confirmation.",
+      locationLabel: "Business location",
+      coverageLabel: "Booking coverage",
+      coverage: "Burari, North Delhi, and other Delhi localities subject to availability",
+      directions: "Get directions",
     },
     faq: {
       eyebrow: "FAQ",
@@ -176,29 +191,29 @@ const copy = {
         {
           question: "Do you repair all appliance brands?",
           answer:
-            "Yes. The website is designed for multi-brand service and the supported brand list can be edited for your exact shop.",
+            "We accept service requests for many common appliance brands. Share the exact brand and model number so support and parts availability can be confirmed.",
         },
         {
           question: "Can customers book same-day repair?",
           answer:
-            "Yes. Same-day slots are highlighted across the design and can be connected to WhatsApp, phone, or a real booking backend.",
+            "Same-day slots may be available depending on your Delhi locality, the appliance, and technician availability. Call or WhatsApp to confirm the earliest visit.",
         },
         {
           question: "Is the service estimate shown before repair?",
           answer:
-            "The content is written around transparent diagnosis: inspect first, explain the issue, then share the estimate.",
+            "Yes. The appliance is inspected first, the likely issue is explained, and the estimate is shared before repair work proceeds.",
         },
         {
           question: "Which appliances are included?",
           answer:
-            "AC, refrigerator, geyser, washing machine, and microwave repair are all included in the current service sections.",
+            "You can request AC, refrigerator, geyser, washing machine, and microwave repair in Delhi.",
         },
       ],
     },
     contact: {
       eyebrow: "Contact",
       title: "Book repair support without the back-and-forth.",
-      body: "Share the appliance, issue, and your preferred visit time. The design is ready for a real phone number, WhatsApp link, or booking backend when you want to connect it.",
+      body: "Share the appliance, issue, Delhi locality or PIN code, and preferred visit time. The form opens WhatsApp with your details so the slot can be confirmed directly.",
       hours: "Open daily, 8:00 AM to 9:00 PM",
     },
     form: {
@@ -207,63 +222,66 @@ const copy = {
       phone: "Phone number",
       appliance: "Appliance",
       select: "Select service",
+      area: "Delhi locality or PIN code",
+      areaPlaceholder: "Example: Burari, 110084",
       details: "Issue details",
       detailsPlaceholder: "Tell us what is not working",
-      submit: "Request visit",
-      status:
-        "Request noted. Add your real booking backend or WhatsApp link when the shop details are ready.",
+      submit: "Continue on WhatsApp",
+      note: "Your details are not stored on this website. They are added to a WhatsApp message for you to review before sending.",
+      status: "WhatsApp opened with your booking details. Review the message and tap send to request the visit.",
     },
     footer: {
       serviceLinks: ["AC and cooling", "Kitchen appliances", "Laundry appliances"],
       company: "Company",
       services: "Services",
       bookNow: "Book now",
-      description: "AC, fridge, geyser, washing machine and microwave repair.",
+      description: "Doorstep AC, fridge, geyser, washing machine, and microwave repair in Delhi.",
     },
   },
   hi: {
-    topLine: "घर, दुकान और ऑफिस के लिए प्रीमियम डोरस्टेप अप्लायंस रिपेयर",
+    topLine: "बुराड़ी से पूरे दिल्ली में घर, दुकान और ऑफिस के लिए डोरस्टेप अप्लायंस रिपेयर",
     open: "सुबह 8 बजे से रात 9 बजे तक",
-    sameDay: "आज ही सर्विस स्लॉट",
+    sameDay: "स्लॉट उपलब्धता के अनुसार",
     nav: {
       home: "होम",
       services: "सर्विस",
       process: "प्रक्रिया",
       about: "हमारे बारे में",
-      reviews: "रिव्यू",
+      reviews: "हमें क्यों चुनें",
       brands: "ब्रांड",
       contact: "संपर्क",
     },
     whatsapp: "व्हाट्सऐप",
     callNow: "कॉल करें",
     hero: {
-      eyebrow: "प्रीमियम अप्लायंस केयर",
-      title: "AC, फ्रिज, गीजर, वॉशिंग मशीन और माइक्रोवेव रिपेयर.",
-      body: "AstraFix Home Services आपके घर के जरूरी उपकरणों के लिए तेज बुकिंग, साफ काम और भरोसेमंद टेक्नीशियन सपोर्ट देता है.",
-      primary: "टेक्नीशियन बुक करें",
+      eyebrow: "दिल्ली डोरस्टेप अप्लायंस केयर",
+      title: "दिल्ली में AC और होम अप्लायंस रिपेयर.",
+      body: "बुराड़ी स्थित Utkarsh Services दिल्ली के घरों और बिजनेस के लिए AC, फ्रिज, गीजर, वॉशिंग मशीन और माइक्रोवेव की जांच और रिपेयर बुकिंग देता है.",
+      primary: "व्हाट्सऐप पर बुक करें",
       secondary: "सर्विस देखें",
     },
     heroPanel: {
-      label: "प्रायोरिटी केयर डेस्क",
+      label: "दिल्ली रिपेयर डेस्क",
       title: "तेज विजिट. साफ अनुमान. बेहतर रिपेयर.",
-      items: ["वेरिफाइड टेक्नीशियन विजिट", "मल्टी-ब्रांड रिपेयर सपोर्ट", "सर्विस स्टेटस अपडेट"],
+      items: ["घर पर खराबी की जांच", "रिपेयर से पहले अनुमान", "अंतिम परफॉर्मेंस चेक"],
     },
     heroStats: [
-      { value: "12K+", label: "अप्लायंस सर्विस किए" },
-      { value: "4.9", label: "औसत ग्राहक रेटिंग" },
-      { value: "60 मिनट", label: "तेज कॉलबैक समय" },
+      { value: "5", label: "अप्लायंस सर्विस कैटेगरी" },
+      { value: "7 दिन", label: "सुबह 8 से रात 9 बजे" },
+      { value: "दिल्ली", label: "डोरस्टेप बुकिंग कवरेज" },
     ],
     highlights: [
-      "आज ही विजिट स्लॉट",
-      "साफ सर्विस अनुमान",
-      "ट्रेंड अप्लायंस टेक्नीशियन",
-      "रिपेयर के बाद भरोसेमंद चेक",
+      "बुराड़ी, नई दिल्ली में स्थित",
+      "मल्टी-ब्रांड खराबी की जांच",
+      "काम से पहले अनुमान",
+      "स्लॉट के लिए कॉल या व्हाट्सऐप",
     ],
     servicesHeading: {
       eyebrow: "सर्विस",
-      title: "हर जरूरी अप्लायंस के लिए एक प्रीमियम रिपेयर टीम.",
-      body: "घर, किराये के फ्लैट, दुकान, ऑफिस और छोटे बिजनेस के लिए साफ डायग्नोसिस, सावधानी से हैंडलिंग और प्रोफेशनल फिनिश.",
+      title: "हर जरूरी अप्लायंस के लिए दिल्ली रिपेयर सपोर्ट.",
+      body: "दिल्ली के घर, किराये के फ्लैट, दुकान, ऑफिस और छोटे बिजनेस के लिए साफ जांच और सावधानी से रिपेयर सपोर्ट बुक करें.",
       book: "बुक करें",
+      details: "पूरी जानकारी",
     },
     services: [
       {
@@ -326,42 +344,51 @@ const copy = {
       ],
     },
     about: {
-      eyebrow: "AstraFix के बारे में",
+      eyebrow: "Utkarsh Services के बारे में",
       title: "उन घरों के लिए जो रिपेयर काम सही तरीके से चाहते हैं.",
-      body: "AstraFix एक सैंपल प्रीमियम अप्लायंस रिपेयर ब्रांड है जो समय पर विजिट, ईमानदार जांच, साफ काम और घर के अंदर सम्मानजनक सर्विस पर फोकस करता है.",
-      points: ["साफ यूनिफॉर्म", "जॉब-कार्ड रिपोर्टिंग", "पार्ट्स गाइडेंस", "पोस्ट-सर्विस चेक"],
+      body: "Utkarsh Services एक प्रीमियम अप्लायंस रिपेयर ब्रांड है जो समय पर विजिट, ईमानदार जांच, साफ काम और घर के अंदर सम्मानजनक सर्विस पर फोकस करता है.",
+      points: ["साफ जांच", "काम से पहले अनुमान", "पार्ट्स गाइडेंस", "पोस्ट-सर्विस चेक"],
     },
     banner: {
-      eyebrow: "प्रायोरिटी बुकिंग",
-      title: "कूलिंग, हीटिंग और वॉशिंग की इमरजेंसी समस्या जल्दी हैंडल करें.",
-      cta: "अर्जेंट विजिट मांगें",
+      eyebrow: "दिल्ली विजिट बुक करें",
+      title: "अप्लायंस, समस्या और अपनी दिल्ली लोकेशन बताएं.",
+      cta: "विजिट उपलब्धता जांचें",
     },
     reviews: {
-      eyebrow: "रिव्यू",
-      title: "पहली कॉल से पहले भरोसा बनाने वाला कंटेंट.",
-      body: "ये टेस्टिमोनियल कार्ड अभी प्लेसहोल्डर हैं. दुकान के असली ग्राहक रिव्यू आने पर इन्हें बदल सकते हैं.",
+      eyebrow: "Utkarsh Services क्यों चुनें",
+      title: "बुकिंग से अंतिम जांच तक साफ रिपेयर प्रक्रिया.",
+      body: "हर रिक्वेस्ट में पहले अप्लायंस की जानकारी और दिल्ली लोकेशन ली जाती है, ताकि विजिट से पहले स्लॉट कन्फर्म हो सके.",
       items: [
         {
-          name: "रिया शर्मा",
-          text: "AC सर्विस पहली कॉल से ही प्रोफेशनल लगी. साफ काम, साफ कीमत और उसी शाम कूलिंग बेहतर हो गई.",
-          tag: "AC रिपेयर",
+          name: "साफ बातचीत",
+          text: "पहले मॉडल और समस्या शेयर करें. रिपेयर शुरू होने से पहले खराबी और जरूरी काम समझाया जाता है.",
+          tag: "रिपेयर से पहले",
         },
         {
-          name: "अमन वर्मा",
-          text: "फैमिली इवेंट से पहले फ्रिज ने कूलिंग बंद कर दी. AstraFix ने जल्दी जांच की और हर स्टेप समझाया.",
-          tag: "फ्रिज रिपेयर",
+          name: "सावधानी से जांच",
+          text: "सीधे पार्ट बदलने के बजाय अप्लायंस में खराबी का असली कारण जांचा जाता है.",
+          tag: "जांच के दौरान",
         },
         {
-          name: "नेहा कपूर",
-          text: "वॉशिंग मशीन बहुत आवाज कर रही थी. टेक्नीशियन ने ड्रम समस्या ठीक की और जगह साफ छोड़ी.",
-          tag: "वॉशर रिपेयर",
+          name: "अंतिम परफॉर्मेंस चेक",
+          text: "सर्विस बंद करने से पहले जरूरत के अनुसार कूलिंग, हीटिंग, ड्रेनेज, लीकेज, आवाज या पावर जांची जाती है.",
+          tag: "सर्विस के बाद",
         },
       ],
     },
     brands: {
       eyebrow: "ब्रांड",
       title: "लीडिंग अप्लायंस ब्रांड्स के लिए सर्विस सपोर्ट.",
-      body: "यहां आपकी दुकान जिन ब्रांड्स को सपोर्ट करती है उन्हें दिखाया जा सकता है. अभी ये प्लेसहोल्डर हैं.",
+      body: "सामान्य अप्लायंस मॉडल के लिए मल्टी-ब्रांड जांच उपलब्ध है. सर्विस और पार्ट्स उपलब्धता कन्फर्म करने के लिए ब्रांड और मॉडल नंबर शेयर करें. Utkarsh Services एक स्वतंत्र रिपेयर प्रदाता है.",
+    },
+    serviceArea: {
+      eyebrow: "दिल्ली सर्विस एरिया",
+      title: "बुराड़ी से पूरे दिल्ली में अप्लायंस रिपेयर.",
+      body: "Utkarsh Services संत नगर, बुराड़ी में स्थित है. दिल्ली में डोरस्टेप बुकिंग लोकेशन और स्लॉट उपलब्धता के अनुसार ली जाती है. जल्दी कन्फर्मेशन के लिए व्हाट्सऐप पर पिन कोड भेजें.",
+      locationLabel: "बिजनेस लोकेशन",
+      coverageLabel: "बुकिंग कवरेज",
+      coverage: "बुराड़ी, नॉर्थ दिल्ली और उपलब्धता के अनुसार दिल्ली की अन्य लोकेशन",
+      directions: "दिशा-निर्देश देखें",
     },
     faq: {
       eyebrow: "FAQ",
@@ -369,26 +396,26 @@ const copy = {
       items: [
         {
           question: "क्या आप सभी अप्लायंस ब्रांड रिपेयर करते हैं?",
-          answer: "हां. वेबसाइट मल्टी-ब्रांड सर्विस के लिए बनाई गई है और ब्रांड लिस्ट बदली जा सकती है.",
+          answer: "कई सामान्य अप्लायंस ब्रांड के लिए सर्विस रिक्वेस्ट ली जाती है. सपोर्ट और पार्ट्स उपलब्धता कन्फर्म करने के लिए सही ब्रांड और मॉडल नंबर शेयर करें.",
         },
         {
           question: "क्या आज ही रिपेयर बुक हो सकता है?",
-          answer: "हां. डिजाइन में आज ही स्लॉट दिखाया गया है और इसे फोन, व्हाट्सऐप या बुकिंग सिस्टम से जोड़ा जा सकता है.",
+          answer: "आज का स्लॉट आपकी दिल्ली लोकेशन, अप्लायंस और टेक्नीशियन उपलब्धता पर निर्भर है. सबसे जल्दी विजिट कन्फर्म करने के लिए कॉल या व्हाट्सऐप करें.",
         },
         {
           question: "क्या रिपेयर से पहले अनुमान मिलता है?",
-          answer: "कंटेंट पारदर्शी जांच पर आधारित है: पहले निरीक्षण, फिर समस्या समझाना, फिर अनुमान.",
+          answer: "हां. पहले अप्लायंस की जांच होती है, फिर संभावित समस्या समझाकर रिपेयर से पहले अनुमान शेयर किया जाता है.",
         },
         {
           question: "कौन-कौन से अप्लायंस शामिल हैं?",
-          answer: "AC, फ्रिज, गीजर, वॉशिंग मशीन और माइक्रोवेव रिपेयर सभी शामिल हैं.",
+          answer: "दिल्ली में AC, फ्रिज, गीजर, वॉशिंग मशीन और माइक्रोवेव रिपेयर की रिक्वेस्ट कर सकते हैं.",
         },
       ],
     },
     contact: {
       eyebrow: "संपर्क",
       title: "बिना लंबी बातचीत के रिपेयर सपोर्ट बुक करें.",
-      body: "अप्लायंस, समस्या और पसंदीदा विजिट समय शेयर करें. बाद में इसे असली फोन नंबर, व्हाट्सऐप या बुकिंग बैकेंड से जोड़ा जा सकता है.",
+      body: "अप्लायंस, समस्या, दिल्ली लोकेशन या पिन कोड और पसंदीदा समय शेयर करें. फॉर्म आपकी जानकारी के साथ व्हाट्सऐप खोलता है ताकि स्लॉट सीधे कन्फर्म हो सके.",
       hours: "हर दिन खुला, सुबह 8:00 से रात 9:00 तक",
     },
     form: {
@@ -397,34 +424,149 @@ const copy = {
       phone: "फोन नंबर",
       appliance: "अप्लायंस",
       select: "सर्विस चुनें",
+      area: "दिल्ली लोकेशन या पिन कोड",
+      areaPlaceholder: "उदाहरण: बुराड़ी, 110084",
       details: "समस्या की जानकारी",
       detailsPlaceholder: "बताएं क्या काम नहीं कर रहा",
-      submit: "विजिट रिक्वेस्ट करें",
-      status: "रिक्वेस्ट नोट हो गई. दुकान की डिटेल तैयार होने पर असली बुकिंग या व्हाट्सऐप लिंक जोड़ें.",
+      submit: "व्हाट्सऐप पर आगे बढ़ें",
+      note: "आपकी जानकारी इस वेबसाइट पर सेव नहीं होती. इसे व्हाट्सऐप मैसेज में जोड़ा जाता है, जिसे भेजने से पहले आप देख सकते हैं.",
+      status: "आपकी बुकिंग जानकारी के साथ व्हाट्सऐप खुल गया है. विजिट रिक्वेस्ट करने के लिए मैसेज देखकर भेजें.",
     },
     footer: {
       serviceLinks: ["AC और कूलिंग", "किचन अप्लायंस", "लॉन्ड्री अप्लायंस"],
       company: "कंपनी",
       services: "सर्विस",
       bookNow: "अभी बुक करें",
-      description: "AC, फ्रिज, गीजर, वॉशिंग मशीन और माइक्रोवेव रिपेयर.",
+      description: "दिल्ली में डोरस्टेप AC, फ्रिज, गीजर, वॉशिंग मशीन और माइक्रोवेव रिपेयर.",
     },
   },
 } satisfies Record<Language, unknown>;
 
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+      "@id": `${siteConfig.url}/#business`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      telephone: siteConfig.phoneE164,
+      description:
+        "Doorstep AC, refrigerator, geyser, washing machine, and microwave repair in Delhi.",
+      address: {
+        "@type": "PostalAddress",
+        ...siteConfig.address,
+      },
+      areaServed: {
+        "@type": "City",
+        name: "Delhi",
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "08:00",
+          closes: "21:00",
+        },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Delhi appliance repair services",
+        itemListElement: servicePages.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.name,
+            url: `${siteConfig.url}/services/${service.slug}`,
+            areaServed: "Delhi",
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      publisher: {
+        "@id": `${siteConfig.url}/#business`,
+      },
+      inLanguage: "en-IN",
+    },
+  ],
+};
+
 export default function Home() {
   const [language, setLanguage] = useState<Language>("en");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [selectedService, setSelectedService] = useState("");
   const t = copy[language];
 
   function handleBookingSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const appliance = String(formData.get("appliance") ?? "").trim();
+    const area = String(formData.get("area") ?? "").trim();
+    const issue = String(formData.get("message") ?? "").trim();
+    const message =
+      language === "hi"
+        ? [
+            "नमस्ते Utkarsh Services, मुझे दिल्ली में अप्लायंस रिपेयर विजिट बुक करनी है.",
+            `नाम: ${name}`,
+            `फोन: ${phone}`,
+            `अप्लायंस: ${appliance}`,
+            `दिल्ली लोकेशन / पिन: ${area}`,
+            `समस्या: ${issue}`,
+          ].join("\n")
+        : [
+            "Hello Utkarsh Services, I would like to book an appliance repair visit in Delhi.",
+            `Name: ${name}`,
+            `Phone: ${phone}`,
+            `Appliance: ${appliance}`,
+            `Delhi locality / PIN: ${area}`,
+            `Issue: ${issue}`,
+          ].join("\n");
+
     setIsSubmitted(true);
-    event.currentTarget.reset();
+    window.open(
+      `${whatsappUrl}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  }
+
+  function changeLanguage(nextLanguage: Language) {
+    if (nextLanguage === "hi") {
+      window.location.assign("/hi");
+      return;
+    }
+
+    setLanguage(nextLanguage);
+    setSelectedService("");
+    setIsSubmitted(false);
   }
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <a className="skip-link" href="#main-content">
+        {language === "hi" ? "मुख्य सामग्री पर जाएं" : "Skip to main content"}
+      </a>
       <header className="site-header">
         <div className="header-top">
           <span>{t.topLine}</span>
@@ -433,7 +575,7 @@ export default function Home() {
               <span>Lang</span>
               <select
                 value={language}
-                onChange={(event) => setLanguage(event.target.value as Language)}
+                onChange={(event) => changeLanguage(event.target.value as Language)}
                 aria-label="Language selection"
               >
                 <option value="en">English</option>
@@ -441,38 +583,43 @@ export default function Home() {
               </select>
             </label>
             <div className="header-top-links">
-              <a href="tel:+919217558485">+91 92175 58485</a>
+              <a href={`tel:${siteConfig.phoneE164}`}>{siteConfig.phoneDisplay}</a>
               <span>{t.open}</span>
               <span>{t.sameDay}</span>
             </div>
           </div>
         </div>
         <div className="header-main">
-          <a className="brand-mark" href="#home" aria-label="AstraFix home">
-            <span>AF</span>
-            <strong>AstraFix</strong>
+          <a className="brand-mark" href="#home" aria-label="Utkarsh Services home">
+            <span>US</span>
+            <strong>Utkarsh Services</strong>
           </a>
           <nav className="main-nav" aria-label="Main navigation">
             <a href="#home">{t.nav.home}</a>
             <a href="#services">{t.nav.services}</a>
             <a href="#process">{t.nav.process}</a>
             <a href="#about">{t.nav.about}</a>
-            <a href="#reviews">{t.nav.reviews}</a>
+            <a href="#why-us">{t.nav.reviews}</a>
             <a href="#brands">{t.nav.brands}</a>
             <a href="#contact">{t.nav.contact}</a>
           </nav>
           <div className="header-actions">
-            <a className="header-whatsapp" href="https://wa.me/919217558485" target="_blank" rel="noreferrer">
+            <a
+              className="header-whatsapp"
+              href={`${whatsappUrl}?text=${encodeURIComponent("Hello Utkarsh Services, I need appliance repair in Delhi.")}`}
+              target="_blank"
+              rel="noreferrer"
+            >
               {t.whatsapp}
             </a>
-            <a className="header-call" href="tel:+919217558485">
+            <a className="header-call" href={`tel:${siteConfig.phoneE164}`}>
               {t.callNow}
             </a>
           </div>
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="hero-section" id="home">
           <Image
             className="hero-image"
@@ -489,7 +636,16 @@ export default function Home() {
               <h1>{t.hero.title}</h1>
               <p className="hero-copy">{t.hero.body}</p>
               <div className="hero-actions">
-                <a className="primary-button" href="#contact">
+                <a
+                  className="primary-button"
+                  href={`${whatsappUrl}?text=${encodeURIComponent(
+                    language === "hi"
+                      ? "नमस्ते Utkarsh Services, मुझे दिल्ली में अप्लायंस रिपेयर बुक करनी है."
+                      : "Hello Utkarsh Services, I need appliance repair in Delhi.",
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {t.hero.primary}
                 </a>
                 <a className="secondary-button" href="#services">
@@ -506,7 +662,7 @@ export default function Home() {
                 ))}
               </ul>
             </aside>
-            <div className="hero-stats" aria-label="AstraFix service stats">
+            <div className="hero-stats" aria-label="Utkarsh Services service stats">
               {t.heroStats.map((stat) => (
                 <div key={stat.label}>
                   <strong>{stat.value}</strong>
@@ -525,13 +681,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="logo-marquee-section" aria-label="Trusted service network">
+        <section className="logo-marquee-section" aria-label="Delhi service location">
           <div className="logo-marquee">
             <div className="logo-marquee-track" aria-hidden="true">
-              {[...marqueeLogos, ...marqueeLogos].map((logo, index) => (
-                <span className="marquee-logo" key={`${logo}-${index}`}>
-                  <span className="marquee-mark">{logo.slice(0, 1)}</span>
-                  {logo}
+              {[...locationSignals, ...locationSignals].map((signal, index) => (
+                <span className="marquee-logo" key={`${signal}-${index}`}>
+                  <span className="marquee-mark">✓</span>
+                  {signal}
                 </span>
               ))}
             </div>
@@ -547,7 +703,7 @@ export default function Home() {
             </div>
 
             <div className="services-grid">
-              {t.services.map((service) => (
+              {t.services.map((service, index) => (
                 <article className="service-card" key={service.title}>
                   <div className="service-image">
                     <Image
@@ -561,9 +717,20 @@ export default function Home() {
                     <span>{service.accent}</span>
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
-                    <a href="#contact">
-                      {t.servicesHeading.book} {service.title}
-                    </a>
+                    <div className="service-actions">
+                      <a
+                        href="#contact"
+                        onClick={() => {
+                          setSelectedService(service.title);
+                          setIsSubmitted(false);
+                        }}
+                      >
+                        {t.servicesHeading.book} {service.title}
+                      </a>
+                      <Link href={`/services/${servicePages[index].slug}`}>
+                        {t.servicesHeading.details} →
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -625,7 +792,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section reviews-section" id="reviews">
+        <section className="section reviews-section" id="why-us">
           <div className="section-inner">
             <div className="section-heading">
               <p className="eyebrow">{t.reviews.eyebrow}</p>
@@ -659,6 +826,35 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section local-area-section" id="service-area">
+          <div className="section-inner local-area-grid">
+            <div>
+              <p className="eyebrow">{t.serviceArea.eyebrow}</p>
+              <h2>{t.serviceArea.title}</h2>
+              <p>{t.serviceArea.body}</p>
+              <div className="local-service-links" aria-label="Delhi appliance repair services">
+                {servicePages.map((service, index) => (
+                  <Link href={`/services/${service.slug}`} key={service.slug}>
+                    {language === "hi"
+                      ? `दिल्ली में ${t.services[index].title}`
+                      : `${t.services[index].title} in Delhi`}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <address className="local-address-card">
+              <span>{t.serviceArea.locationLabel}</span>
+              <strong>Utkarsh Services</strong>
+              <p>{siteConfig.fullAddress}</p>
+              <span>{t.serviceArea.coverageLabel}</span>
+              <p>{t.serviceArea.coverage}</p>
+              <a href={siteConfig.mapsUrl} target="_blank" rel="noreferrer">
+                {t.serviceArea.directions} →
+              </a>
+            </address>
+          </div>
+        </section>
+
         <section className="section faq-section" id="faq">
           <div className="section-inner faq-layout">
             <div>
@@ -683,41 +879,81 @@ export default function Home() {
                 <p className="eyebrow">{t.contact.eyebrow}</p>
                 <h2>{t.contact.title}</h2>
                 <p>{t.contact.body}</p>
-                <div className="contact-lines">
-                  <a href="tel:+919217558485">+91 92175 58485</a>
-                  <a href="mailto:hello@astrafix.example">hello@astrafix.example</a>
-                  <span>27, 27, Gali No. 11, A-2 Block, Sant Nagar, Burari, New Delhi, Delhi, 110084</span>
-                </div>
+                <address className="contact-lines">
+                  <a href={`tel:${siteConfig.phoneE164}`}>{siteConfig.phoneDisplay}</a>
+                  <span>{t.contact.hours}</span>
+                  <span>{siteConfig.fullAddress}</span>
+                </address>
               </div>
               <div className="contact-map">
                 <iframe
-                  title="AstraFix location"
-                  src="https://www.google.com/maps?q=27,+27,+Gali+No.+11,+A-2+Block,+Sant+Nagar,+Burari,+New+Delhi,+Delhi,+110084&output=embed"
+                  title="Utkarsh Services location"
+                  src={siteConfig.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
                 <a
                   className="map-link"
-                  href="https://maps.google.com/?q=27,+27,+Gali+No.+11,+A-2+Block,+Sant+Nagar,+Burari,+New+Delhi,+Delhi,+110084"
+                  href={siteConfig.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  View on Google Maps
+                  {language === "hi" ? "Google Maps पर देखें" : "View on Google Maps"}
                 </a>
               </div>
             </div>
-            <form className="booking-form" onSubmit={handleBookingSubmit}>
+            <form
+              className="booking-form"
+              onSubmit={handleBookingSubmit}
+              aria-describedby="booking-note"
+            >
+              <div className="form-heading">
+                <span>{language === "hi" ? "व्हाट्सऐप बुकिंग" : "WhatsApp booking"}</span>
+                <strong>
+                  {language === "hi"
+                    ? "विजिट की जानकारी भेजें"
+                    : "Send your visit details"}
+                </strong>
+              </div>
               <label>
-                {t.form.name}
-                <input name="name" placeholder={t.form.namePlaceholder} type="text" />
+                {t.form.name} <span aria-hidden="true">*</span>
+                <input
+                  name="name"
+                  placeholder={t.form.namePlaceholder}
+                  type="text"
+                  autoComplete="name"
+                  minLength={2}
+                  required
+                />
               </label>
               <label>
-                {t.form.phone}
-                <input name="phone" placeholder="+91" type="tel" />
+                {t.form.phone} <span aria-hidden="true">*</span>
+                <input
+                  name="phone"
+                  placeholder="+91"
+                  type="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  pattern="[0-9+() -]{10,18}"
+                  title={
+                    language === "hi"
+                      ? "सही फोन नंबर दर्ज करें"
+                      : "Enter a valid phone number"
+                  }
+                  required
+                />
               </label>
               <label>
-                {t.form.appliance}
-                <select name="appliance" defaultValue="">
+                {t.form.appliance} <span aria-hidden="true">*</span>
+                <select
+                  name="appliance"
+                  value={selectedService}
+                  onChange={(event) => {
+                    setSelectedService(event.target.value);
+                    setIsSubmitted(false);
+                  }}
+                  required
+                >
                   <option value="" disabled>
                     {t.form.select}
                   </option>
@@ -727,14 +963,30 @@ export default function Home() {
                 </select>
               </label>
               <label>
-                {t.form.details}
+                {t.form.area} <span aria-hidden="true">*</span>
+                <input
+                  name="area"
+                  placeholder={t.form.areaPlaceholder}
+                  type="text"
+                  autoComplete="postal-code"
+                  minLength={3}
+                  required
+                />
+              </label>
+              <label>
+                {t.form.details} <span aria-hidden="true">*</span>
                 <textarea
                   name="message"
                   placeholder={t.form.detailsPlaceholder}
                   rows={4}
+                  minLength={5}
+                  required
                 />
               </label>
               <button type="submit">{t.form.submit}</button>
+              <p className="form-note" id="booking-note">
+                {t.form.note}
+              </p>
               {isSubmitted ? (
                 <p className="form-status" role="status">
                   {t.form.status}
@@ -748,45 +1000,54 @@ export default function Home() {
       <footer className="site-footer">
         <div className="section-inner footer-grid">
           <div>
-            <strong>AstraFix Home Services</strong>
+            <strong>Utkarsh Services</strong>
             <p>{t.footer.description}</p>
           </div>
           <div>
             <span>{t.footer.services}</span>
-            {t.footer.serviceLinks.map((link) => (
-              <a href="#services" key={link}>
-                {link}
-              </a>
+            {servicePages.map((service, index) => (
+              <Link href={`/services/${service.slug}`} key={service.slug}>
+                {t.services[index].title}
+              </Link>
             ))}
           </div>
           <div>
             <span>{t.footer.company}</span>
             <a href="#about">{t.nav.about}</a>
-            <a href="#reviews">{t.nav.reviews}</a>
+            <a href="#why-us">{t.nav.reviews}</a>
             <a href="#contact">{t.nav.contact}</a>
           </div>
           <div>
             <span>{t.footer.bookNow}</span>
-            <a href="tel:+919217558485">+91 92175 58485</a>
-            <a href="mailto:hello@astrafix.example">hello@astrafix.example</a>
+            <a href={`tel:${siteConfig.phoneE164}`}>{siteConfig.phoneDisplay}</a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+              {t.whatsapp}
+            </a>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <div className="footer-bottom-top">
-            <div className="footer-bottom-icon" aria-hidden="true">
-              <span>🔧</span>
-            </div>
-            <p>Repair is noble</p>
-          </div>
           <p className="footer-bottom-copy">
-            Served in 2025 — powered by{' '}
-            <a href="https://skillupx.online" target="_blank" rel="noreferrer">
-              skillupx.online
-            </a>
+            © {new Date().getFullYear()} Utkarsh Services · Appliance repair in Delhi ·{" "}
+            {siteConfig.fullAddress}
           </p>
         </div>
       </footer>
+
+      <nav className="mobile-action-bar" aria-label="Quick booking actions">
+        <a href={`tel:${siteConfig.phoneE164}`}>{t.callNow}</a>
+        <a
+          href={`${whatsappUrl}?text=${encodeURIComponent(
+            language === "hi"
+              ? "नमस्ते Utkarsh Services, मुझे दिल्ली में अप्लायंस रिपेयर चाहिए."
+              : "Hello Utkarsh Services, I need appliance repair in Delhi.",
+          )}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t.whatsapp}
+        </a>
+      </nav>
     </>
   );
 }

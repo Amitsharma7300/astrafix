@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Utkarsh Services">
+  <defs>
+    <linearGradient id="gold" x1="8" y1="7" x2="56" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe4a3"/>
+      <stop offset="1" stop-color="#d8a24a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#07131f"/>
+  <rect x="7" y="7" width="50" height="50" rx="12" fill="url(#gold)"/>
+  <path d="M18 19v16c0 8 4.8 12 14 12s14-4 14-12V19h-7v15.5c0 4.3-2 6.4-7 6.4s-7-2.1-7-6.4V19h-7Z" fill="#07131f"/>
+</svg>
+
