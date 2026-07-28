@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "25px" }}>
-          <span>Doorstep service from Burari, New Delhi</span>
+          <span>Doorstep service from Sant Nagar, Burari, Delhi</span>
           <span>+91 92175 58485</span>
         </div>
       </div>

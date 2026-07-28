@@ -79,7 +79,7 @@ export default function HindiHomePage() {
                 और माइक्रोवेव की जांच और रिपेयर विजिट बुक करें.
               </p>
               <div className="seo-location-pill">
-                संत नगर, बुराड़ी, नई दिल्ली 110084 · स्लॉट उपलब्धता के अनुसार
+                संत नगर, बुराड़ी, दिल्ली 110084 · स्लॉट उपलब्धता के अनुसार
               </div>
               <div className="hero-actions">
                 <a
@@ -137,6 +137,11 @@ export default function HindiHomePage() {
                 लोकेशन और पिन कोड व्हाट्सऐप पर भेजें. टेक्नीशियन और स्लॉट उपलब्धता
                 के अनुसार विजिट कन्फर्म की जाती है.
               </p>
+              <div className="service-area-chips dark">
+                {siteConfig.serviceAreas.map((area) => (
+                  <span key={area}>{area}</span>
+                ))}
+              </div>
             </div>
             <div className="seo-address-card">
               <strong>Utkarsh Services</strong>
@@ -205,7 +210,7 @@ export default function HindiHomePage() {
       <footer className="seo-page-footer">
         <div className="section-inner">
           <strong>Utkarsh Services</strong>
-          <span>दिल्ली अप्लायंस रिपेयर · बुराड़ी, नई दिल्ली 110084</span>
+          <span>दिल्ली अप्लायंस रिपेयर · संत नगर, बुराड़ी 110084</span>
           <Link href="/">English website</Link>
         </div>
       </footer>

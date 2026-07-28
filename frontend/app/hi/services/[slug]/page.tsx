@@ -73,10 +73,16 @@ export default async function HindiServicePage({
         description: service.description,
         url: canonicalUrl,
         inLanguage: "hi-IN",
-        areaServed: {
-          "@type": "City",
-          name: "Delhi",
-        },
+        areaServed: [
+          {
+            "@type": "City",
+            name: "Delhi",
+          },
+          ...siteConfig.serviceAreas.map((area) => ({
+            "@type": "Place",
+            name: `${area}, Delhi`,
+          })),
+        ],
         provider: {
           "@id": `${siteConfig.url}/#business`,
         },
@@ -138,7 +144,7 @@ export default async function HindiServicePage({
               <h1>{service.title}</h1>
               <p className="seo-lead">{service.description}</p>
               <div className="seo-location-pill">
-                बुराड़ी, नई दिल्ली से सर्विस · स्लॉट उपलब्धता के अनुसार
+                संत नगर, बुराड़ी, दिल्ली से सर्विस · स्लॉट उपलब्धता के अनुसार
               </div>
               <div className="hero-actions">
                 <a
@@ -197,12 +203,17 @@ export default async function HindiServicePage({
           <div className="section-inner seo-area-grid">
             <div>
               <p className="eyebrow">दिल्ली लोकल सर्विस</p>
-              <h2>बुराड़ी, नई दिल्ली से {service.shortName}</h2>
+              <h2>संत नगर, बुराड़ी, दिल्ली से {service.shortName}</h2>
               <p>
                 Utkarsh Services का पता {siteConfig.fullAddress} है. दिल्ली में
                 बुकिंग टेक्नीशियन और स्लॉट उपलब्धता के अनुसार ली जाती है. अपनी
                 लोकेशन और पिन कोड व्हाट्सऐप पर भेजें.
               </p>
+              <div className="service-area-chips dark">
+                {siteConfig.serviceAreas.map((area) => (
+                  <span key={area}>{area}</span>
+                ))}
+              </div>
             </div>
             <div className="seo-address-card">
               <strong>Utkarsh Services</strong>
@@ -273,7 +284,7 @@ export default async function HindiServicePage({
       <footer className="seo-page-footer">
         <div className="section-inner">
           <strong>Utkarsh Services</strong>
-          <span>दिल्ली अप्लायंस रिपेयर · बुराड़ी, नई दिल्ली 110084</span>
+          <span>दिल्ली अप्लायंस रिपेयर · संत नगर, बुराड़ी 110084</span>
           <Link href="/hi">हिन्दी होम</Link>
         </div>
       </footer>

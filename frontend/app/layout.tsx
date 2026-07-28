@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Utkarsh Services",
   },
   description:
-    "Doorstep AC, fridge, geyser, washing machine, and microwave repair in Delhi. Based in Burari, New Delhi. Call or WhatsApp Utkarsh Services.",
+    "Doorstep AC, fridge, geyser, washing machine, and microwave repair in Delhi. Based in Sant Nagar, Burari. Call or WhatsApp Utkarsh Services.",
   applicationName: siteConfig.name,
   category: "Appliance repair service",
   alternates: {

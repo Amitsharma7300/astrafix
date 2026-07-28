@@ -22,7 +22,7 @@ const brands = [
 
 const locationSignals = [
   "Burari · Delhi 110084",
-  "Sant Nagar · New Delhi",
+  "Sant Nagar · Burari, Delhi",
   "Doorstep appliance service",
   "Call to confirm your Delhi PIN code",
 ];
@@ -65,7 +65,7 @@ const copy = {
       { value: "Delhi", label: "Doorstep booking coverage" },
     ],
     highlights: [
-      "Based in Burari, New Delhi",
+      "Based in Sant Nagar, Burari",
       "Multi-brand fault diagnosis",
       "Estimate shared before work",
       "Call or WhatsApp to confirm a slot",
@@ -181,7 +181,7 @@ const copy = {
       body: "Utkarsh Services is based in Sant Nagar, Burari. Doorstep bookings are accepted across Delhi subject to locality and slot availability. Send your PIN code on WhatsApp for a quick confirmation.",
       locationLabel: "Business location",
       coverageLabel: "Booking coverage",
-      coverage: "Burari, North Delhi, and other Delhi localities subject to availability",
+      coverage: "Bookings are currently accepted in these Delhi localities, subject to slot and technician availability:",
       directions: "Get directions",
     },
     faq: {
@@ -271,7 +271,7 @@ const copy = {
       { value: "दिल्ली", label: "डोरस्टेप बुकिंग कवरेज" },
     ],
     highlights: [
-      "बुराड़ी, नई दिल्ली में स्थित",
+      "संत नगर, बुराड़ी, दिल्ली में स्थित",
       "मल्टी-ब्रांड खराबी की जांच",
       "काम से पहले अनुमान",
       "स्लॉट के लिए कॉल या व्हाट्सऐप",
@@ -387,7 +387,7 @@ const copy = {
       body: "Utkarsh Services संत नगर, बुराड़ी में स्थित है. दिल्ली में डोरस्टेप बुकिंग लोकेशन और स्लॉट उपलब्धता के अनुसार ली जाती है. जल्दी कन्फर्मेशन के लिए व्हाट्सऐप पर पिन कोड भेजें.",
       locationLabel: "बिजनेस लोकेशन",
       coverageLabel: "बुकिंग कवरेज",
-      coverage: "बुराड़ी, नॉर्थ दिल्ली और उपलब्धता के अनुसार दिल्ली की अन्य लोकेशन",
+      coverage: "इन दिल्ली लोकेशन में स्लॉट और टेक्नीशियन उपलब्धता के अनुसार बुकिंग ली जाती है:",
       directions: "दिशा-निर्देश देखें",
     },
     faq: {
@@ -457,10 +457,21 @@ const homeJsonLd = {
         "@type": "PostalAddress",
         ...siteConfig.address,
       },
-      areaServed: {
-        "@type": "City",
-        name: "Delhi",
+      geo: {
+        "@type": "GeoCoordinates",
+        ...siteConfig.geo,
       },
+      hasMap: siteConfig.mapsUrl,
+      areaServed: [
+        {
+          "@type": "City",
+          name: "Delhi",
+        },
+        ...siteConfig.serviceAreas.map((area) => ({
+          "@type": "Place",
+          name: `${area}, Delhi`,
+        })),
+      ],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -848,6 +859,11 @@ export default function Home() {
               <p>{siteConfig.fullAddress}</p>
               <span>{t.serviceArea.coverageLabel}</span>
               <p>{t.serviceArea.coverage}</p>
+              <div className="service-area-chips">
+                {siteConfig.serviceAreas.map((area) => (
+                  <span key={area}>{area}</span>
+                ))}
+              </div>
               <a href={siteConfig.mapsUrl} target="_blank" rel="noreferrer">
                 {t.serviceArea.directions} →
               </a>

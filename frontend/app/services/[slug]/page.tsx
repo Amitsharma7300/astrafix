@@ -77,10 +77,16 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
     name: service.name,
     description: service.description,
     url: canonicalUrl,
-    areaServed: {
-      "@type": "City",
-      name: "Delhi",
-    },
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Delhi",
+      },
+      ...siteConfig.serviceAreas.map((area) => ({
+        "@type": "Place",
+        name: `${area}, Delhi`,
+      })),
+    ],
     provider: {
       "@type": "LocalBusiness",
       "@id": `${siteConfig.url}/#business`,
@@ -91,6 +97,11 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
         "@type": "PostalAddress",
         ...siteConfig.address,
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        ...siteConfig.geo,
+      },
+      hasMap: siteConfig.mapsUrl,
     },
     serviceType: service.shortName,
   };
@@ -165,7 +176,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
               <h1>{service.title}</h1>
               <p className="seo-lead">{service.description}</p>
               <div className="seo-location-pill">
-                Based in Burari, New Delhi · Delhi bookings subject to slot availability
+                Based in Sant Nagar, Burari, Delhi · Bookings subject to slot availability
               </div>
               <div className="hero-actions">
                 <a
@@ -224,12 +235,17 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
           <div className="section-inner seo-area-grid">
             <div>
               <p className="eyebrow">Local Delhi service</p>
-              <h2>{service.shortName} from Burari, New Delhi</h2>
+              <h2>{service.shortName} from Sant Nagar, Burari, Delhi</h2>
               <p>
                 Utkarsh Services is located at {siteConfig.fullAddress}. Doorstep
                 bookings are accepted across Delhi according to technician and slot
                 availability. Send your locality and PIN code for confirmation.
               </p>
+              <div className="service-area-chips dark">
+                {siteConfig.serviceAreas.map((area) => (
+                  <span key={area}>{area}</span>
+                ))}
+              </div>
             </div>
             <div className="seo-address-card">
               <strong>Utkarsh Services</strong>
@@ -300,7 +316,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
       <footer className="seo-page-footer">
         <div className="section-inner">
           <strong>Utkarsh Services</strong>
-          <span>Appliance repair in Delhi · Burari, New Delhi 110084</span>
+          <span>Appliance repair in Delhi · Sant Nagar, Burari 110084</span>
           <Link href="/">Return to homepage</Link>
         </div>
       </footer>
