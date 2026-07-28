@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { hindiServicePages } from "../hindi-service-data";
+import MobileActionBar from "../mobile-action-bar";
+import ServiceAreaList from "../service-area-list";
 import { siteConfig, whatsappUrl } from "../site-config";
 
 export const metadata: Metadata = {
@@ -58,11 +60,17 @@ export default function HindiHomePage() {
       <header className="seo-header">
         <div className="section-inner seo-header-inner">
           <Link className="brand-mark" href="/hi" aria-label="Utkarsh Services हिन्दी होम">
-            <span>US</span>
-            <strong>Utkarsh Services</strong>
+            <span className="brand-monogram">US</span>
+            <span className="brand-copy">
+              <strong>Utkarsh Services</strong>
+              <small>दिल्ली अप्लायंस केयर</small>
+            </span>
           </Link>
           <nav aria-label="भाषा और संपर्क">
-            <Link href="/">English</Link>
+            <Link className="seo-language-switch" href="/" lang="en-IN">
+              <span className="language-label-full">English</span>
+              <span className="language-label-short">EN</span>
+            </Link>
             <a href={`tel:${siteConfig.phoneE164}`}>कॉल करें</a>
           </nav>
         </div>
@@ -137,11 +145,7 @@ export default function HindiHomePage() {
                 लोकेशन और पिन कोड व्हाट्सऐप पर भेजें. टेक्नीशियन और स्लॉट उपलब्धता
                 के अनुसार विजिट कन्फर्म की जाती है.
               </p>
-              <div className="service-area-chips dark">
-                {siteConfig.serviceAreas.map((area) => (
-                  <span key={area}>{area}</span>
-                ))}
-              </div>
+              <ServiceAreaList areas={siteConfig.serviceAreas} dark language="hi" />
             </div>
             <div className="seo-address-card">
               <strong>Utkarsh Services</strong>
@@ -214,6 +218,7 @@ export default function HindiHomePage() {
           <Link href="/">English website</Link>
         </div>
       </footer>
+      <MobileActionBar language="hi" />
     </>
   );
 }

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import MobileActionBar from "../../mobile-action-bar";
 import { getServicePage, servicePages } from "../../service-data";
+import ServiceAreaList from "../../service-area-list";
 import { siteConfig, whatsappUrl } from "../../site-config";
 
 type ServiceRouteProps = {
@@ -144,21 +146,29 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <a className="skip-link" href="#service-main">
+        Skip to main content
+      </a>
 
       <header className="seo-header">
         <div className="section-inner seo-header-inner">
           <Link className="brand-mark" href="/" aria-label="Utkarsh Services home">
-            <span>US</span>
-            <strong>Utkarsh Services</strong>
+            <span className="brand-monogram">US</span>
+            <span className="brand-copy">
+              <strong>Utkarsh Services</strong>
+              <small>Delhi appliance care</small>
+            </span>
           </Link>
           <nav aria-label="Service page navigation">
-            <Link href="/#services">All services</Link>
-            <a href={`tel:${siteConfig.phoneE164}`}>Call {siteConfig.phoneDisplay}</a>
+            <Link className="seo-nav-secondary" href="/#services">
+              All services
+            </Link>
+            <a href={`tel:${siteConfig.phoneE164}`}>Call now</a>
           </nav>
         </div>
       </header>
 
-      <main className="seo-service-page">
+      <main className="seo-service-page" id="service-main">
         <div className="section-inner">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
@@ -241,11 +251,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
                 bookings are accepted across Delhi according to technician and slot
                 availability. Send your locality and PIN code for confirmation.
               </p>
-              <div className="service-area-chips dark">
-                {siteConfig.serviceAreas.map((area) => (
-                  <span key={area}>{area}</span>
-                ))}
-              </div>
+              <ServiceAreaList areas={siteConfig.serviceAreas} dark />
             </div>
             <div className="seo-address-card">
               <strong>Utkarsh Services</strong>
@@ -320,6 +326,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
           <Link href="/">Return to homepage</Link>
         </div>
       </footer>
+      <MobileActionBar />
     </>
   );
 }

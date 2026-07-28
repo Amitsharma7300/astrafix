@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import MobileActionBar from "../../../mobile-action-bar";
 import {
   getHindiServicePage,
   hindiServicePages,
 } from "../../../hindi-service-data";
+import ServiceAreaList from "../../../service-area-list";
 import { siteConfig, whatsappUrl } from "../../../site-config";
 
 type HindiServiceRouteProps = {
@@ -115,20 +117,33 @@ export default async function HindiServicePage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <a className="skip-link" href="#hindi-service-main">
+        मुख्य सामग्री पर जाएं
+      </a>
       <header className="seo-header">
         <div className="section-inner seo-header-inner">
           <Link className="brand-mark" href="/hi" aria-label="Utkarsh Services हिन्दी होम">
-            <span>US</span>
-            <strong>Utkarsh Services</strong>
+            <span className="brand-monogram">US</span>
+            <span className="brand-copy">
+              <strong>Utkarsh Services</strong>
+              <small>दिल्ली अप्लायंस केयर</small>
+            </span>
           </Link>
           <nav aria-label="सर्विस पेज नेविगेशन">
-            <Link href={`/services/${service.slug}`}>English</Link>
+            <Link
+              className="seo-language-switch"
+              href={`/services/${service.slug}`}
+              lang="en-IN"
+            >
+              <span className="language-label-full">English</span>
+              <span className="language-label-short">EN</span>
+            </Link>
             <a href={`tel:${siteConfig.phoneE164}`}>कॉल करें</a>
           </nav>
         </div>
       </header>
 
-      <main className="seo-service-page" lang="hi-IN">
+      <main className="seo-service-page" id="hindi-service-main" lang="hi-IN">
         <div className="section-inner">
           <nav className="breadcrumbs" aria-label="ब्रेडक्रंब">
             <Link href="/hi">हिन्दी होम</Link>
@@ -209,11 +224,7 @@ export default async function HindiServicePage({
                 बुकिंग टेक्नीशियन और स्लॉट उपलब्धता के अनुसार ली जाती है. अपनी
                 लोकेशन और पिन कोड व्हाट्सऐप पर भेजें.
               </p>
-              <div className="service-area-chips dark">
-                {siteConfig.serviceAreas.map((area) => (
-                  <span key={area}>{area}</span>
-                ))}
-              </div>
+              <ServiceAreaList areas={siteConfig.serviceAreas} dark language="hi" />
             </div>
             <div className="seo-address-card">
               <strong>Utkarsh Services</strong>
@@ -288,6 +299,7 @@ export default async function HindiServicePage({
           <Link href="/hi">हिन्दी होम</Link>
         </div>
       </footer>
+      <MobileActionBar language="hi" />
     </>
   );
 }

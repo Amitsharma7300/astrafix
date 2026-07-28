@@ -3,8 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import MobileActionBar from "./mobile-action-bar";
 import { servicePages } from "./service-data";
+import ServiceAreaList from "./service-area-list";
 import { siteConfig, whatsappUrl } from "./site-config";
 
 type Language = "en" | "hi";
@@ -518,8 +520,29 @@ const homeJsonLd = {
 export default function Home() {
   const [language, setLanguage] = useState<Language>("en");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
+  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const t = copy[language];
+
+  useEffect(() => {
+    function closeMenuOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && isMenuOpen) {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", closeMenuOnEscape);
+    return () => window.removeEventListener("keydown", closeMenuOnEscape);
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      firstMenuLinkRef.current?.focus();
+    }
+  }, [isMenuOpen]);
 
   function handleBookingSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -578,7 +601,7 @@ export default function Home() {
       <a className="skip-link" href="#main-content">
         {language === "hi" ? "मुख्य सामग्री पर जाएं" : "Skip to main content"}
       </a>
-      <header className="site-header">
+      <header className={`site-header${isMenuOpen ? " menu-open" : ""}`}>
         <div className="header-top">
           <span>{t.topLine}</span>
           <div className="header-top-right">
@@ -601,18 +624,48 @@ export default function Home() {
           </div>
         </div>
         <div className="header-main">
-          <a className="brand-mark" href="#home" aria-label="Utkarsh Services home">
-            <span>US</span>
-            <strong>Utkarsh Services</strong>
+          <a
+            className="brand-mark"
+            href="#home"
+            aria-label="Utkarsh Services home"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <span className="brand-monogram">US</span>
+            <span className="brand-copy">
+              <strong>Utkarsh Services</strong>
+              <small>Delhi appliance care</small>
+            </span>
           </a>
-          <nav className="main-nav" aria-label="Main navigation">
-            <a href="#home">{t.nav.home}</a>
-            <a href="#services">{t.nav.services}</a>
-            <a href="#process">{t.nav.process}</a>
-            <a href="#about">{t.nav.about}</a>
-            <a href="#why-us">{t.nav.reviews}</a>
-            <a href="#brands">{t.nav.brands}</a>
-            <a href="#contact">{t.nav.contact}</a>
+          <nav
+            className={`main-nav${isMenuOpen ? " is-open" : ""}`}
+            id="primary-navigation"
+            aria-label="Main navigation"
+          >
+            <a
+              href="#home"
+              ref={firstMenuLinkRef}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t.nav.home}
+            </a>
+            <a href="#services" onClick={() => setIsMenuOpen(false)}>{t.nav.services}</a>
+            <a href="#process" onClick={() => setIsMenuOpen(false)}>{t.nav.process}</a>
+            <a href="#about" onClick={() => setIsMenuOpen(false)}>{t.nav.about}</a>
+            <a href="#why-us" onClick={() => setIsMenuOpen(false)}>{t.nav.reviews}</a>
+            <a href="#brands" onClick={() => setIsMenuOpen(false)}>{t.nav.brands}</a>
+            <a href="#contact" onClick={() => setIsMenuOpen(false)}>{t.nav.contact}</a>
+            <Link className="mobile-nav-only" href="/hi" onClick={() => setIsMenuOpen(false)}>
+              हिन्दी
+            </Link>
+            <a
+              className="mobile-nav-only mobile-nav-whatsapp"
+              href={`${whatsappUrl}?text=${encodeURIComponent("Hello Utkarsh Services, I need appliance repair in Delhi.")}`}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t.whatsapp}
+            </a>
           </nav>
           <div className="header-actions">
             <a
@@ -626,6 +679,19 @@ export default function Home() {
             <a className="header-call" href={`tel:${siteConfig.phoneE164}`}>
               {t.callNow}
             </a>
+            <button
+              className={`menu-toggle${isMenuOpen ? " is-open" : ""}`}
+              ref={menuButtonRef}
+              type="button"
+              aria-expanded={isMenuOpen}
+              aria-controls="primary-navigation"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setIsMenuOpen((current) => !current)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
           </div>
         </div>
       </header>
@@ -692,16 +758,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="logo-marquee-section" aria-label="Delhi service location">
-          <div className="logo-marquee">
-            <div className="logo-marquee-track" aria-hidden="true">
-              {[...locationSignals, ...locationSignals].map((signal, index) => (
-                <span className="marquee-logo" key={`${signal}-${index}`}>
-                  <span className="marquee-mark">✓</span>
-                  {signal}
-                </span>
-              ))}
-            </div>
+        <section className="location-summary-section" aria-label="Delhi service location">
+          <div className="section-inner location-summary-grid">
+            {locationSignals.map((signal) => (
+              <span key={signal}>
+                <span aria-hidden="true">✓</span>
+                {signal}
+              </span>
+            ))}
           </div>
         </section>
 
@@ -859,11 +923,7 @@ export default function Home() {
               <p>{siteConfig.fullAddress}</p>
               <span>{t.serviceArea.coverageLabel}</span>
               <p>{t.serviceArea.coverage}</p>
-              <div className="service-area-chips">
-                {siteConfig.serviceAreas.map((area) => (
-                  <span key={area}>{area}</span>
-                ))}
-              </div>
+              <ServiceAreaList areas={siteConfig.serviceAreas} language={language} />
               <a href={siteConfig.mapsUrl} target="_blank" rel="noreferrer">
                 {t.serviceArea.directions} →
               </a>
@@ -879,10 +939,10 @@ export default function Home() {
             </div>
             <div className="faq-list">
               {t.faq.items.map((faq) => (
-                <article className="faq-item" key={faq.question}>
-                  <h3>{faq.question}</h3>
+                <details className="faq-item" key={faq.question}>
+                  <summary>{faq.question}</summary>
                   <p>{faq.answer}</p>
-                </article>
+                </details>
               ))}
             </div>
           </div>
@@ -989,7 +1049,7 @@ export default function Home() {
                   required
                 />
               </label>
-              <label>
+              <label className="form-wide">
                 {t.form.details} <span aria-hidden="true">*</span>
                 <textarea
                   name="message"
@@ -1050,20 +1110,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <nav className="mobile-action-bar" aria-label="Quick booking actions">
-        <a href={`tel:${siteConfig.phoneE164}`}>{t.callNow}</a>
-        <a
-          href={`${whatsappUrl}?text=${encodeURIComponent(
-            language === "hi"
-              ? "नमस्ते Utkarsh Services, मुझे दिल्ली में अप्लायंस रिपेयर चाहिए."
-              : "Hello Utkarsh Services, I need appliance repair in Delhi.",
-          )}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t.whatsapp}
-        </a>
-      </nav>
+      <MobileActionBar language={language} />
     </>
   );
 }
