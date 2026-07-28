@@ -25,7 +25,7 @@ export default function MobileActionBar({
         target="_blank"
         rel="noreferrer"
       >
-        WhatsApp
+        {isHindi ? "व्हाट्सऐप" : "WhatsApp"}
       </a>
     </nav>
   );

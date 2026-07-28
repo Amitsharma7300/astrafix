@@ -1739,7 +1739,7 @@ h3 {
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   :root {
     --site-header-height: 8.75rem;
   }
@@ -2291,7 +2291,9 @@ h3 {
     border-color: rgba(216, 162, 74, 0.44);
     background: var(--accent);
   }
+}
 
+@media (max-width: 1000px) {
   .hero-section {
     min-height: calc(100svh - var(--site-header-height));
   }
